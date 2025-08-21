@@ -1,0 +1,69 @@
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Phone, MapPin, ShoppingCart } from "lucide-react"
+
+export default function MKGasWebsite() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Header */}
+      <header className="bg-green-700 text-white py-6 px-6 text-center shadow-md">
+        <h1 className="text-3xl font-bold">M.K GAS MAHUTA GLOBAL RESOURCES</h1>
+        <p className="mt-2 text-lg">Sauƙin Gas ɗinka, A M.K GAS Mahuta</p>
+      </header>
+
+      {/* Hero Section */}
+      <section className="text-center py-10 px-6">
+        <h2 className="text-2xl font-semibold mb-4">Kayayyakinmu</h2>
+        <p className="mb-6">
+          Gas • Cylinders • Burners • Regulators • Accessories • Gas Generators
+        </p>
+        <Button className="bg-green-600 text-white text-lg px-6 py-3 rounded-2xl shadow-md hover:bg-green-700">
+          <ShoppingCart className="inline mr-2" /> Order Now on WhatsApp
+        </Button>
+      </section>
+
+      {/* Products Section */}
+      <section className="grid md:grid-cols-3 gap-6 px-6 py-10">
+        {[
+          { name: "3kg Cylinder", desc: "Sabuwar cylinder 3kg tare da gas" },
+          { name: "6kg Cylinder", desc: "Cylinder mai kyau domin gida" },
+          { name: "12.5kg Cylinder", desc: "Babban cylinder na manyan gidaje" },
+          { name: "Burners & Regulators", desc: "Na’urar amfani da gas" },
+          { name: "Lighters & Accessories", desc: "Ƙarin kayan haɗi" },
+          { name: "Gas Generator", desc: "Carburetor na gas don charging & aiki" },
+        ].map((item, index) => (
+          <Card
+            key={index}
+            className="rounded-2xl shadow-lg hover:scale-105 transition-transform"
+          >
+            <CardContent className="p-6 text-center">
+              <h3 className="font-semibold text-xl mb-2">{item.name}</h3>
+              <p className="text-gray-600">{item.desc}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      {/* How to Order */}
+      <section className="bg-white py-10 px-6 text-center">
+        <h2 className="text-2xl font-semibold mb-4">Yadda ake siye</h2>
+        <p className="mb-4">
+          Kira ko WhatsApp ka aiko mana da sunan kayan da kake buƙata, sannan za mu shirya maka cikin sauƙi.
+        </p>
+        <div className="flex justify-center gap-4 mt-6">
+          <Button className="bg-green-600 text-white px-6 py-3 rounded-2xl shadow-md hover:bg-green-700">
+            <Phone className="inline mr-2" /> 08165041428
+          </Button>
+          <Button className="bg-gray-700 text-white px-6 py-3 rounded-2xl shadow-md hover:bg-gray-800">
+            <MapPin className="inline mr-2" /> Mahuta, Layin Masallacin Juma’a, Dandume LGA
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-green-700 text-white py-6 text-center mt-10">
+        <p>&copy; 2025 M.K GAS MAHUTA GLOBAL RESOURCES. Duk haƙƙi a tanade.</p>
+      </footer>
+    </div>
+  )
+}
